@@ -1,9 +1,8 @@
 import jwt from 'jsonwebtoken'
 import 'dotenv/config'
 
-const secretKey = process.env.JWT_SECRET_KEY
-
 export const generateToken = (userData) => {
+  const secretKey = process.env.JWT_SECRET_KEY
   const user = { id: userData.id, email: userData.email }
   const expiration = { expiresIn: '1h' }
 
