@@ -33,3 +33,9 @@ export const createProduct = async (req, res) => {
   })
   res.status(201).json(newProduct)
 }
+
+export const deleteProduct = async (req, res) => {
+  const { id } = req.body
+  productService.deleteProduct(id)
+  res.status(200).json('Se ha eliminado el producto correctamente')
+}
