@@ -1,12 +1,19 @@
 import { db } from '../data/data.js'
-import { addDoc, collection, doc, getDoc, getDocs } from 'firebase/firestore'
+import {
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  deleteDoc,
+} from 'firebase/firestore'
 
-const productsCollection = collection(db)
+const productsCollection = collection(db, 'products')
 
 export async function getProductsById(id) {
   const productDoc = await getDoc(doc(productsCollection, id))
   if (productDoc.exists()) {
-    return doc.data()
+    return productDoc.data()
   } else {
     return null
   }
