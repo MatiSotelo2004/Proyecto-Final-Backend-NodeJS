@@ -1,24 +1,21 @@
-import { generateToke } from '../utils/token-generator.js'
-
-const defaultUser = {
-  id: 1,
-  email: 'admin@prueba.com',
-  password: '123456789',
-}
+import * as authService from '../services/auth.services.js'
 
 export async function login(req, res) {
-  const { email, password } = req.body
+  try {
+    const { email, password } = req.body || {}
 
-  if (!email || !password) {
-    res.sendStatus(400)
-  }
+    if (!email || !password) {
+      return res.sendStatus(400)
+    }
 
-  const user = { id: 1, email }
+    const result = await authService.login({ email, password })
 
-  if (email === defaultUser.email && password === defaultUser.password) {
-    const token = generateToke(user)
-    res.json({ token })
-  } else {
-    res.sendStatus(401)
+    if (!result) {
+      return res.sendStatus(401)
+    }
+
+    return res.json(result)
+  } catch (error) {
+    return res.status(500).json({ message: 'Error en autenticación', error: error.message })
   }
 }
