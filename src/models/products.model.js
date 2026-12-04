@@ -1,12 +1,5 @@
 import { db } from '../data/data.js'
-import {
-  addDoc,
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  QuerySnapshot,
-} from 'firebase/firestore'
+import { addDoc, collection, doc, getDoc, getDocs } from 'firebase/firestore'
 
 const productsCollection = collection(db)
 
@@ -22,7 +15,7 @@ export async function getProductsById(id) {
 export async function getAllProducts(id) {
   const productsDoc = await getDocs(productsCollection)
   const products = []
-  QuerySnapshot.forEach((doc) => {
+  productsDoc.forEach((doc) => {
     products.push({ id: doc.id, ...doc.data() })
   })
   return products
