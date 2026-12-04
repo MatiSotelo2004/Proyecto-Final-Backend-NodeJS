@@ -14,17 +14,10 @@ export const getProductById = async (id) => {
 }
 
 export const createProduct = async (productData) => {
-  const { name, description, price, stars, isFeature, image, author } =
-    productData
-  return productModel.saveProduct(
-    name,
-    description,
-    price,
-    stars,
-    isFeature,
-    image,
-    author,
+  const product = Object.fromEntries(
+    Object.entries(productData).filter(([, value]) => value !== undefined),
   )
+  return productModel.saveProduct(product)
 }
 
 export const deleteProduct = async (id) => {
