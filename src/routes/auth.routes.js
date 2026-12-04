@@ -1,5 +1,5 @@
 import express from 'express'
-import { login } from '../utils/token-generator.js'
+import { login } from '../controller/auth.controller.js'
 
 const router = express.Router()
 

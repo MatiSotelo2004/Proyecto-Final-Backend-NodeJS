@@ -1,4 +1,4 @@
-import { generateToke } from '../utils/token-generator'
+import { generateToke } from '../utils/token-generator.js'
 
 const defaultUser = {
   id: 1,
