@@ -1,11 +1,16 @@
 import express from 'express'
-import { authentication } from '../middleware/authentication'
+import { authentication } from '../middleware/authentication.js'
 
 const router = express.Router()
 
 //GET ALL PRODUCTS
 router.get('/products', (req, res) => {
   res.send('ENDPOINT GET ALL PRODUCTS')
+})
+
+//GET FEATURE PRODUCTS
+router.get('/feature', (req, res) => {
+  res.send('FEATURE PRODUCTS')
 })
 
 //GET PRODUCT BY ID
